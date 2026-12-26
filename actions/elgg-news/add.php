@@ -12,8 +12,9 @@ $group_entity = get_entity($group_guid);
 $user = elgg_get_logged_in_user_entity();
 $staff = $user->news_staff;
 
+// group owners can post only inside their group
 if (    !elgg_is_admin_logged_in() && 
-        !(NewsOptions::allowPostOnGroups() && ($group_entity instanceof \ElggGroup) && $group_entity->canEdit()) && 
+        !(NewsOptions::allowPostOnGroups() && ($group_entity instanceof \ElggGroup) && $group_entity->canEdit() && (int) get_input('container_guid') === $group_guid) && 
         !$staff) {
     return elgg_error_response(elgg_echo('elggnews:add:noaccessforpost'));
 }
