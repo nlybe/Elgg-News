@@ -41,6 +41,7 @@ if (!$excerpt) {
     return elgg_error_response(elgg_echo('elggnews:save:missing_excerpt'));
 }  
 
+$uploaded_file = null;
 $uploaded_files = elgg_get_uploaded_files('photo');
 if ($uploaded_files) {  
     $uploaded_file = array_shift($uploaded_files);

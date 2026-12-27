@@ -25,7 +25,6 @@ foreach ($entities as $e) {
             'alt' => $e->title,
             'use_link' => false,
         ]));
-        $body .= elgg_format_element('div', ['class' => 'entity_photo'],$entity_photo);
     }
     
     $news_photo = elgg_view('output/url', [

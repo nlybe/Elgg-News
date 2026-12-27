@@ -4,10 +4,7 @@
  * @package elgg-news
  */
 
-$user = elgg_get_logged_in_user_entity();
-$staff = $user->news_staff;
-
-$guid = get_input('guid');
+$guid = (int) get_input('guid');
 $entity = get_entity($guid);
 
 if ($entity instanceof \ElggNews && $entity->canEdit()) {

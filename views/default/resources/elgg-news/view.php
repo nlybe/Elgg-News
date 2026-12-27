@@ -6,7 +6,7 @@
 
 use Elgg\Exceptions\Http\EntityNotFoundException;
 
-$guid = elgg_extract('guid', $vars);
+$guid = (int) elgg_extract('guid', $vars);
 elgg_entity_gatekeeper($guid, 'object', 'news');
 
 $entity = get_entity($guid);

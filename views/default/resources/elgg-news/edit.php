@@ -8,7 +8,7 @@ use Elgg\Exceptions\Http\EntityNotFoundException;
 use Elgg\Exceptions\Http\EntityPermissionsException;
 use ElggNews\NewsOptions;
 
-$guid = elgg_extract('guid', $vars, '');
+$guid = (int) elgg_extract('guid', $vars);
 $entity = get_entity($guid);
 
 if (!$entity instanceof \ElggNews) {

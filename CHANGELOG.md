@@ -1,5 +1,13 @@
 # Change Log
 
+## 6.25 (Dec 2026)
+
+- Upgraded to be compatible with Elgg 6.x (tested on Elgg 6.3)
+- Fixed error on the add news page when opened without a user or group
+- Fixed the amapnews migration upgrade
+- Fixed permission checks for featured and group news
+- Fixed PHP and deprecation warnings
+
 ## 5.24.4 (May 2024)
 
 - Fix issue on entity delete
