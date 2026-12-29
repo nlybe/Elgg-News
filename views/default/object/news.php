@@ -29,6 +29,8 @@ if (!NewsOptions::displayUsername()) {
 }
 
 if ($full) {    
+    $body = '';
+
     // Check if entity has photo
     if ($entity->hasIcon('large')) {
         $entity_photo = elgg_view_entity_icon($entity, 'large', [

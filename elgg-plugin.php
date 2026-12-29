@@ -12,7 +12,7 @@ require_once(dirname(__FILE__) . '/lib/functions.php');
 return [
     'plugin' => [
         'name' => 'News',
-		'version' => '5.24.4',
+		'version' => '6.25',
 		'dependencies' => [],
 	],	
     'bootstrap' => Bootstrap::class,

@@ -9,6 +9,7 @@ if(empty($num_display) || !is_numeric($num_display)){
     $num_display = 5;
 }
 
+$num_option = '';
 for($i=1; $i<=10; $i++) {
     $num_option .= "<option value='{$i}' ".($num_display == $i?'SELECTED':'')." >{$i}</option>";
 }

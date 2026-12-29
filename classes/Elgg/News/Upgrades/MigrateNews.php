@@ -6,6 +6,7 @@
 
 namespace Elgg\News\Upgrades;
 
+use Elgg\Database\Update;
 use Elgg\Upgrade\AsynchronousUpgrade;
 use Elgg\Upgrade\Result;
 use ElggObject;
@@ -21,12 +22,7 @@ class MigrateNews extends AsynchronousUpgrade {
      * {@inheritDoc}
      */
     public function getVersion(): int {
-        if (!isset($this->_version)) {
-			$this->_version = date('Ymd') . rand(10, 99);
-		}
-		
-		return $this->_version;
-        // return 2017110700;
+        return 2017110700;
     }
 
     /**
@@ -78,6 +74,8 @@ class MigrateNews extends AsynchronousUpgrade {
                 $result->addFailures();
             }
         }
+
+        return $result;
     }
 
     /**
@@ -89,13 +87,11 @@ class MigrateNews extends AsynchronousUpgrade {
      */
     protected function migrate(ElggObject $e) {
 
-        $dbprefix = elgg_get_config('dbprefix');
-        $query = "UPDATE {$dbprefix}entities
-			SET subtype = 'news'
-			WHERE guid = {$e->guid}
-		";
+        $update = Update::table('entities');
+        $update->set('subtype', $update->param('news', ELGG_VALUE_STRING))
+            ->where($update->compare('guid', '=', $e->guid, ELGG_VALUE_GUID));
 
-        if (!elgg()->db->updateData($query)) {
+        if (!elgg()->db->updateData($update)) {
             return false;
         }
 

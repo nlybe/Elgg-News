@@ -159,10 +159,11 @@ $footer_fields = [
     ],
     [
         '#type' => 'submit',
-        'value' => elgg_echo('elggnews:add:submit'),
+        'text' => elgg_echo('elggnews:add:submit'),
     ],
 ];
 
+$footer = '';
 foreach ($footer_fields as $field) {
     $footer .= elgg_view_field($field);
 }

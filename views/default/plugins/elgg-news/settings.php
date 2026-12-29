@@ -14,6 +14,7 @@ $potential_yes_no = [
 ];
 
 // set if display user icon on list or single view
+$general_settings = '';
 $general_settings .= elgg_view_field([
     'id' => 'show_user_icon',
     '#type' => 'checkbox',
@@ -88,6 +89,7 @@ echo elgg_view_module("inline", elgg_echo('elggnews:settings:general'), $general
 
 
 // custom icon size
+$custom_icon_size = '';
 $custom_icon_size .= elgg_format_element('p', [], elgg_echo('elggnews:settings:custom_icon:intro'));
 $custom_icon_size .= elgg_view_field([
     'id' => 'custom_icon_width',

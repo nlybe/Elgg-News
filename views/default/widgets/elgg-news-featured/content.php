@@ -27,6 +27,8 @@ $options = [
     ],
 ];
 
+$content = '';
+
 if ($owner instanceof \ElggUser) {
     if (!elgg_in_context('dashboard')) {
         $options['owner_guid'] = $owner->guid;

@@ -7,7 +7,7 @@
 use Elgg\Exceptions\Http\EntityPermissionsException;
 use ElggNews\NewsOptions;
 
-$guid = elgg_extract('guid', $vars, '');
+$guid = (int) elgg_extract('guid', $vars);
 $submitter = get_entity($guid);
 
 $user = elgg_get_logged_in_user_entity();
@@ -19,9 +19,8 @@ if (!NewsOptions::allowPost($submitter, $user)) {
 
 $title = elgg_echo('elggnews:add');
 $page_owner = elgg_get_page_owner_entity();
-$crumbs_title = $page_owner->name;
 if ($page_owner instanceof \ElggGroup) {
-    elgg_push_breadcrumb($crumbs_title, "news/group/$page_owner->guid/all");
+    elgg_push_breadcrumb($page_owner->name, "news/group/$page_owner->guid/all");
 }  
 elgg_push_breadcrumb($title);
 

@@ -6,7 +6,7 @@
 
 use ElggNews\NewsOptions;
 
-$connected_guid = elgg_extract('guid', $vars, '');
+$connected_guid = (int) elgg_extract('guid', $vars);
 $entity = get_entity($connected_guid);
 
 if ($entity && !$entity instanceof \ElggNews) {
