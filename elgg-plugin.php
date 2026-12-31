@@ -12,7 +12,7 @@ require_once(dirname(__FILE__) . '/lib/functions.php');
 return [
     'plugin' => [
         'name' => 'News',
-		'version' => '6.25',
+		'version' => '7.26',
 		'dependencies' => [],
 	],	
     'bootstrap' => Bootstrap::class,
@@ -35,6 +35,7 @@ return [
 				'commentable' => true,
 				'searchable' => true,
 				'likable' => true,
+				'river_emittable' => true,
 			],
         ],
     ],
